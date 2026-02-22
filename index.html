@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Problems</title>
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --paper: #111111;
+    --ink: #e8e8e8;
+    --muted: #555;
+    --rule: #222222;
+    --p1: #60a5fa;
+    --p1-bg: #0d1a2e;
+    --p1-rule: #1e3a5f;
+    --p2: #fbbf24;
+    --p2-bg: #1a1500;
+    --p2-rule: #3a2e00;
+    --code-bg: #161616;
+    --code-border: #242424;
+    --green: #4ade80;
+    --green-bg: #0a1f0e;
+    --red: #f87171;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    padding: 48px 24px 80px;
+    line-height: 1.6;
+  }
+
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  /* PAGE HEADER */
+  .page-header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 20px;
+    margin-bottom: 52px;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .page-header .badge {
+    font-family: 'Inconsolata', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .page-header h1 {
+    font-family: 'Inconsolata', monospace;
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .page-header .sub {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* PROBLEM WRAPPER */
+  .problem {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    margin-bottom: 52px;
+    animation: fadeUp 0.6s ease both;
+    overflow: hidden;
+  }
+
+  .problem:nth-child(2) { animation-delay: 0.1s; }
+  .problem:nth-child(3) { animation-delay: 0.22s; }
+
+  /* PROBLEM TITLE BAR */
+  .prob-titlebar {
+    padding: 22px 32px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .p1 .prob-titlebar { background: var(--p1-bg); border-bottom-color: var(--p1-rule); }
+  .p2 .prob-titlebar { background: var(--p2-bg); border-bottom-color: var(--p2-rule); }
+
+  .prob-num {
+    font-family: 'Inconsolata', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .p1 .prob-num { color: var(--p1); }
+  .p2 .prob-num { color: var(--p2); }
+
+  .prob-title {
+    font-family: 'Inconsolata', monospace;
+    font-size: 20px;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: -0.3px;
+  }
+
+  /* CONTENT AREA */
+  .prob-body {
+    padding: 32px;
+  }
+
+  /* SECTION */
+  .sec {
+    margin-bottom: 32px;
+  }
+
+  .sec-title {
+    font-family: 'Inconsolata', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+  }
+
+  .sec p {
+    font-size: 14.5px;
+    color: #aaa;
+    line-height: 1.75;
+  }
+
+  /* SCENARIO BOX */
+  .scenario-box {
+    background: var(--code-bg);
+    border-left: 3px solid;
+    padding: 14px 18px;
+    border-radius: 0 4px 4px 0;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #aaa;
+  }
+
+  .p1 .scenario-box { border-color: var(--p1); }
+  .p2 .scenario-box { border-color: var(--p2); }
+
+  /* STEP PLAN */
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .step-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14.5px;
+    color: #aaa;
+    line-height: 1.6;
+  }
+
+  .step-arrow {
+    font-family: 'Inconsolata', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .p1 .step-arrow { color: var(--p1); }
+  .p2 .step-arrow { color: var(--p2); }
+
+  /* TABLE */
+  .attr-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Inconsolata', monospace;
+    font-size: 13.5px;
+    margin-top: 4px;
+  }
+
+  .attr-table th {
+    background: var(--code-bg);
+    padding: 8px 14px;
+    text-align: left;
+    font-weight: 700;
+    border: 1px solid var(--rule);
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #888;
+  }
+
+  .attr-table td {
+    padding: 8px 14px;
+    border: 1px solid var(--rule);
+    color: #aaa;
+    vertical-align: top;
+  }
+
+  .attr-table tr:nth-child(even) td {
+    background: #161616;
+  }
+
+  /* METHOD BLOCK */
+  .method-block {
+    margin-bottom: 22px;
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .method-header {
+    padding: 8px 16px;
+    font-family: 'Inconsolata', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--code-border);
+  }
+
+  .p1 .method-header { background: var(--p1-bg); color: var(--p1); }
+  .p2 .method-header { background: var(--p2-bg); color: var(--p2); }
+
+  .method-body {
+    padding: 14px 16px;
+    background: var(--paper);
+    font-size: 14px;
+    color: #aaa;
+    line-height: 1.7;
+  }
+
+  .method-body .arrow {
+    font-family: 'Inconsolata', monospace;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: #0d0d0d;
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 16px 18px;
+    font-family: 'Inconsolata', monospace;
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-x: auto;
+    margin-top: 6px;
+    color: #ccc;
+  }
+
+  .code-block .c { color: #444; font-style: italic; }  /* comment */
+  .code-block .k { color: var(--p1); font-weight: 700; } /* keyword */
+  .code-block .s { color: var(--green); }               /* string */
+  .code-block .n { color: #fbbf24; }                    /* number */
+  .code-block .f { color: #c084fc; }                    /* function name */
+
+  /* RULES LIST */
+  .rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 14.5px;
+  }
+
+  .rule-item {
+    display: flex;
+    gap: 10px;
+    color: #aaa;
+    line-height: 1.6;
+  }
+
+  .rule-item .tick {
+    color: var(--green);
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: 'Inconsolata', monospace;
+  }
+
+  /* GRADE TABLE */
+  .grade-table {
+    font-family: 'Inconsolata', monospace;
+    font-size: 13.5px;
+    border-collapse: collapse;
+    margin-top: 4px;
+    width: 100%;
+  }
+
+  .grade-table th {
+    background: var(--code-bg);
+    padding: 7px 14px;
+    border: 1px solid var(--rule);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-align: left;
+    color: #aaa;
+  }
+
+  .grade-table td {
+    padding: 7px 14px;
+    border: 1px solid var(--rule);
+    color: #aaa;
+  }
+
+  /* EXPECTED OUTPUT */
+  .output-block {
+    background: #1a1a1a;
+    border-radius: 4px;
+    padding: 18px 20px;
+    font-family: 'Inconsolata', monospace;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #ccc;
+    overflow-x: auto;
+  }
+
+  .output-block .prompt { color: #666; }
+  .output-block .hl { color: #f0c040; }
+  .output-block .ok { color: #4ade80; }
+  .output-block .sep { color: #444; }
+
+  /* TEST LIST */
+  .test-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 14.5px;
+  }
+
+  .test-item {
+    display: flex;
+    gap: 10px;
+    color: #aaa;
+    line-height: 1.6;
+  }
+
+  .test-num {
+    font-family: 'Inconsolata', monospace;
+    font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  /* BONUS */
+  .bonus-box {
+    background: #0a1a0e;
+    border: 1px solid #1a3a22;
+    border-radius: 4px;
+    padding: 18px 20px;
+  }
+
+  .bonus-title {
+    font-family: 'Inconsolata', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+
+  .bonus-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 14px;
+    color: #4ade80aa;
+    line-height: 1.65;
+  }
+
+  .bonus-item { display: flex; gap: 10px; }
+  .bonus-item .arr { font-family: 'Inconsolata', monospace; font-weight: 700; flex-shrink: 0; }
+
+  /* DIVIDER */
+  hr {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 28px 0;
+  }
+
+  /* FOOTER */
+  .page-footer {
+    text-align: center;
+    font-family: 'Inconsolata', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 40px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="badge">Python Practice &nbsp;·&nbsp; Chapters 1–10 &nbsp;·&nbsp; Beginner Level</div>
+    <h1>TWO REAL WORLD PYTHON PROBLEMS</h1>
+    <div class="sub">Format: Read → Understand → Plan → Code → Test &nbsp;|&nbsp; Do not rush. Read everything first.</div>
+  </div>
+
+
+  <!-- ============================================================
+       PROBLEM 1: LIBRARY BOOK MANAGEMENT SYSTEM
+  ============================================================ -->
+  <div class="problem p1">
+
+    <div class="prob-titlebar">
+      <div class="prob-num">Problem 01</div>
+      <div class="prob-title">LIBRARY BOOK MANAGEMENT SYSTEM</div>
+    </div>
+
+    <div class="prob-body">
+
+      <!-- WHAT ARE WE BUILDING -->
+      <div class="sec">
+        <div class="sec-title">What Are We Building?</div>
+        <p>We are building a simple system that:</p>
+        <br>
+        <div class="step-list">
+          <div class="step-item"><span class="step-arrow">→</span> Stores information of multiple books in a library</div>
+          <div class="step-item"><span class="step-arrow">→</span> Checks if a book is available or already issued</div>
+          <div class="step-item"><span class="step-arrow">→</span> Allows issuing and returning of books</div>
+          <div class="step-item"><span class="step-arrow">→</span> Shows a list of all available books</div>
+          <div class="step-item"><span class="step-arrow">→</span> Saves the final book list into a file</div>
+        </div>
+        <br>
+        <p>Think of it like a simple digital system used by a school librarian to manage books.</p>
+      </div>
+
+      <!-- STEP BY STEP PLAN -->
+      <div class="sec">
+        <div class="sec-title">Step-by-Step Plan (Start Here!)</div>
+        <div class="step-list">
+          <div class="step-item"><span class="step-arrow">Step 1 →</span> Create a Book class with attributes</div>
+          <div class="step-item"><span class="step-arrow">Step 2 →</span> Add methods to issue, return, and display book info</div>
+          <div class="step-item"><span class="step-arrow">Step 3 →</span> Take input from user to add multiple books using a loop</div>
+          <div class="step-item"><span class="step-arrow">Step 4 →</span> Store all Book objects in a list</div>
+          <div class="step-item"><span class="step-arrow">Step 5 →</span> Show all books and their availability status</div>
+          <div class="step-item"><span class="step-arrow">Step 6 →</span> Allow user to issue or return a book by title</div>
+          <div class="step-item"><span class="step-arrow">Step 7 →</span> Save all book records to "library.txt"</div>
+        </div>
+      </div>
+
+      <!-- CLASS STRUCTURE -->
+      <div class="sec">
+        <div class="sec-title">Class Structure</div>
+        <p>CLASS NAME: <strong>Book</strong></p>
+        <br>
+        <p><strong>ATTRIBUTES (write these in __init__):</strong></p>
+        <br>
+        <table class="attr-table">
+          <tr>
+            <th>Attribute</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+          <tr>
+            <td>_book_id</td>
+            <td>string</td>
+            <td>Unique ID like "B001" (cannot be changed later)</td>
+          </tr>
+          <tr>
+            <td>_title</td>
+            <td>string</td>
+            <td>Full name of the book e.g. "Python Basics"</td>
+          </tr>
+          <tr>
+            <td>_author</td>
+            <td>string</td>
+            <td>Name of the author e.g. "Harry Bhai"</td>
+          </tr>
+          <tr>
+            <td>_is_issued</td>
+            <td>bool</td>
+            <td>True if book is issued, False if available (starts as False)</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- METHODS -->
+      <div class="sec">
+        <div class="sec-title">Methods to Implement</div>
+
+        <div class="method-block">
+          <div class="method-header">a) issue_book()</div>
+          <div class="method-body">
+            <span class="arrow">► What it does:</span> Issues the book if it is available. If already issued, show a message.<br>
+            <span class="arrow">► Logic:</span> Check if _is_issued is False → set it to True → print "Book Issued!"<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If already True → print "Sorry, this book is already issued."<br>
+            <span class="arrow">► Hint:</span> Use an if/else condition to check _is_issued
+          </div>
+        </div>
+
+        <div class="method-block">
+          <div class="method-header">b) return_book()</div>
+          <div class="method-body">
+            <span class="arrow">► What it does:</span> Returns the book if it was issued. If not issued, show a message.<br>
+            <span class="arrow">► Logic:</span> Check if _is_issued is True → set it to False → print "Book Returned!"<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If already False → print "This book was not issued."<br>
+            <span class="arrow">► Hint:</span> Opposite logic of issue_book()
+          </div>
+        </div>
+
+        <div class="method-block">
+          <div class="method-header">c) get_status()</div>
+          <div class="method-body">
+            <span class="arrow">► What it does:</span> Returns the word "Available" or "Issued" based on _is_issued<br>
+            <span class="arrow">► Example:</span><br>
+            &nbsp;&nbsp;&nbsp;_is_issued = False &nbsp;→ returns "Available"<br>
+            &nbsp;&nbsp;&nbsp;_is_issued = True &nbsp;&nbsp;→ returns "Issued"<br>
+            <span class="arrow">► Hint:</span> Use a simple if/else and return the result
+          </div>
+        </div>
+
+        <div class="method-block">
+          <div class="method-header">d) get_details()</div>
+          <div class="method-body">
+            <span class="arrow">► What it does:</span> Returns all book info in a neat readable format<br>
+            <span class="arrow">► It should show:</span> Book ID, Title, Author, Status<br>
+            <span class="arrow">► Example Output:</span>
+            <div class="code-block">
+---------------------------<br>
+Book ID : B001<br>
+Title   : Python Basics<br>
+Author  : Harry Bhai<br>
+Status  : Available<br>
+---------------------------
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMPORTANT RULES -->
+      <div class="sec">
+        <div class="sec-title">Important Rules to Follow</div>
+        <div class="rules-list">
+          <div class="rule-item"><span class="tick">✔</span> _book_id should NOT be changed after the object is created</div>
+          <div class="rule-item"><span class="tick">✔</span> _is_issued should ONLY be changed through issue_book() or return_book() methods</div>
+          <div class="rule-item"><span class="tick">✔</span> Title and author must not be empty strings</div>
+          <div class="rule-item"><span class="tick">✔</span> A book cannot be issued twice without returning first</div>
+          <div class="rule-item"><span class="tick">✔</span> A book cannot be returned if it was never issued</div>
+        </div>
+      </div>
+
+      <!-- CODE SKELETON -->
+      <div class="sec">
+        <div class="sec-title">Code Skeleton (Fill in the Logic Yourself!)</div>
+        <div class="code-block">
+<span class="k">class</span> <span class="f">Book</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">def</span> <span class="f">__init__</span>(self, book_id, title, author):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># write your attributes here</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">pass</span><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">def</span> <span class="f">issue_book</span>(self):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># issue the book if available</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">pass</span><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">def</span> <span class="f">return_book</span>(self):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># return the book if it was issued</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">pass</span><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">def</span> <span class="f">get_status</span>(self):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># return "Available" or "Issued"</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">pass</span><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">def</span> <span class="f">get_details</span>(self):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># return formatted book details</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">pass</span><br>
+<br>
+<br>
+<span class="c"># --- Main Program ---</span><br>
+<br>
+books = []  <span class="c"># list to store all book objects</span><br>
+n = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"How many books to add? "</span>))<br>
+<br>
+<span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># take input and create Book object</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># append to books list</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">pass</span><br>
+<br>
+<span class="c"># Display all books</span><br>
+<span class="k">for</span> book <span class="k">in</span> books:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">pass</span>  <span class="c"># call get_details()</span><br>
+<br>
+<span class="c"># Ask user to issue or return a book by title</span><br>
+<span class="c"># Hint: use a loop to find the matching book by title</span><br>
+<br>
+<span class="c"># Save to file</span><br>
+<span class="c"># Hint: open "library.txt" and write each book's details</span>
+        </div>
+      </div>
+
+      <!-- EXPECTED OUTPUT -->
+      <div class="sec">
+        <div class="sec-title">Expected Output Example</div>
+        <div class="output-block">
+<span class="prompt">How many books to add? </span><span class="hl">2</span><br>
+<br>
+<span class="prompt">Enter Book ID  : </span>B001<br>
+<span class="prompt">Enter Title    : </span>Python Basics<br>
+<span class="prompt">Enter Author   : </span>Harry Bhai<br>
+<br>
+<span class="prompt">Enter Book ID  : </span>B002<br>
+<span class="prompt">Enter Title    : </span>Learn Django<br>
+<span class="prompt">Enter Author   : </span>Ali Hassan<br>
+<br>
+<span class="sep">---------------------------</span><br>
+Book ID : B001<br>
+Title   : Python Basics<br>
+Author  : Harry Bhai<br>
+Status  : <span class="hl">Available</span><br>
+<span class="sep">---------------------------</span><br>
+Book ID : B002<br>
+Title   : Learn Django<br>
+Author  : Ali Hassan<br>
+Status  : <span class="hl">Available</span><br>
+<span class="sep">---------------------------</span><br>
+<br>
+<span class="prompt">Enter book title to issue: </span>Python Basics<br>
+<span class="ok">✔ Book Issued!</span><br>
+<br>
+<span class="prompt">Enter book title to return: </span>Python Basics<br>
+<span class="ok">✔ Book Returned!</span><br>
+<br>
+<span class="ok">✔ Records saved to library.txt</span>
+        </div>
+      </div>
+
+      <!-- TEST YOUR CODE -->
+      <div class="sec">
+        <div class="sec-title">Test Your Code</div>
+        <div class="test-list">
+          <div class="test-item"><span class="test-num">1.</span> Add at least 3 books and display all their details</div>
+          <div class="test-item"><span class="test-num">2.</span> Issue a book and check that its status changes to "Issued"</div>
+          <div class="test-item"><span class="test-num">3.</span> Try issuing the same book again — it should show an error message</div>
+          <div class="test-item"><span class="test-num">4.</span> Return the book and check that status goes back to "Available"</div>
+          <div class="test-item"><span class="test-num">5.</span> Open "library.txt" and verify the data is saved properly</div>
+        </div>
+      </div>
+
+      <!-- BONUS -->
+      <div class="bonus-box">
+        <div class="bonus-title">★ Bonus (Optional — Try if You're Done!)</div>
+        <div class="bonus-list">
+          <div class="bonus-item"><span class="arr">►</span> Store issued books in a separate list and show them on demand</div>
+          <div class="bonus-item"><span class="arr">►</span> Add a search feature — user types part of a title and matching books are shown</div>
+          <div class="bonus-item"><span class="arr">►</span> Count total books, total available, and total issued using a dictionary</div>
+          <div class="bonus-item"><span class="arr">►</span> Build a simple menu like this:<br>
+            &nbsp;&nbsp;&nbsp;1. Add Book &nbsp; 2. Show All &nbsp; 3. Issue Book &nbsp; 4. Return Book &nbsp; 5. Save &amp; Exit
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       PROBLEM 2: PERSONAL EXPENSE TRACKER
+  ============================================================ -->
+  <div class="problem p2">
+
+    <div class="prob-titlebar">
+      <div class="prob-num">Problem 02</div>
+      <div class="prob-title">PERSONAL EXPENSE TRACKER</div>
+    </div>
+
+    <div class="prob-body">
+
+      <!-- WHAT ARE WE BUILDING -->
+      <div class="sec">
+        <div class="sec-title">What Are We Building?</div>
+        <p>We are building a simple system that:</p>
+        <br>
+        <div class="step-list">
+          <div class="step-item"><span class="step-arrow">→</span> Records your daily expenses with category and amount</div>
+          <div class="step-item"><span class="step-arrow">→</span> Calculates total amount spent</div>
+          <div class="step-item"><span class="step-arrow">→</span> Shows how much was spent per category</div>
+          <div class="step-item"><span class="step-arrow">→</span> Finds the category where you spent the most</div>
+          <div class="step-item"><span class="step-arrow">→</span> Warns you if you go over your monthly budget</div>
+          <div class="step-item"><span class="step-arrow">→</span> Saves all expense records to a file</div>
+        </div>
+        <br>
+        <p>Think of it like a simple mobile app that helps you track where your money is going every month.</p>
+      </div>
+
+      <!-- STEP BY STEP PLAN -->
+      <div class="sec">
+        <div class="sec-title">Step-by-Step Plan (Start Here!)</div>
+        <div class="step-list">
+          <div class="step-item"><span class="step-arrow">Step 1 →</span> Create an Expense class with attributes</div>
+          <div class="step-item"><span class="step-arrow">Step 2 →</span> Add a method to display each expense neatly</div>
+          <div class="step-item"><span class="step-arrow">Step 3 →</span> Take input from user for multiple expenses using a loop</div>
+          <div class="step-item"><span class="step-arrow">Step 4 →</span> Store all Expense objects in a list</div>
+          <div class="step-item"><span class="step-arrow">Step 5 →</span> Calculate total spending and per-category totals using a dictionary</div>
+          <div class="step-item"><span class="step-arrow">Step 6 →</span> Find the highest spending category</div>
+          <div class="step-item"><span class="step-arrow">Step 7 →</span> Check if total exceeds the budget and show warning</div>
+          <div class="step-item"><span class="step-arrow">Step 8 →</span> Save all records to "expenses.txt"</div>
+        </div>
+      </div>
+
+      <!-- CLASS STRUCTURE -->
+      <div class="sec">
+        <div class="sec-title">Class Structure</div>
+        <p>CLASS NAME: <strong>Expense</strong></p>
+        <br>
+        <p><strong>ATTRIBUTES (write these in __init__):</strong></p>
+        <br>
+        <table class="attr-table">
+          <tr>
+            <th>Attribute</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+          <tr>
+            <td>_exp_id</td>
+            <td>string</td>
+            <td>Unique ID like "E001" (cannot be changed later)</td>
+          </tr>
+          <tr>
+            <td>_title</td>
+            <td>string</td>
+            <td>What was bought e.g. "Biryani", "Bus Ticket"</td>
+          </tr>
+          <tr>
+            <td>_category</td>
+            <td>string</td>
+            <td>Category e.g. "Food", "Travel", "Shopping"</td>
+          </tr>
+          <tr>
+            <td>_amount</td>
+            <td>float</td>
+            <td>How much was spent e.g. 350.0 (must be positive)</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- METHODS -->
+      <div class="sec">
+        <div class="sec-title">Methods to Implement</div>
+
+        <div class="method-block">
+          <div class="method-header">a) get_details()</div>
+          <div class="method-body">
+            <span class="arrow">► What it does:</span> Returns all expense info in a neat readable format<br>
+            <span class="arrow">► It should show:</span> Expense ID, Title, Category, Amount<br>
+            <span class="arrow">► Example Output:</span>
+            <div class="code-block">
+---------------------------<br>
+Exp ID   : E001<br>
+Title    : Biryani<br>
+Category : Food<br>
+Amount   : Rs. 350.0<br>
+---------------------------
+            </div>
+          </div>
+        </div>
+
+        <div class="method-block">
+          <div class="method-header">b) is_expensive(limit)</div>
+          <div class="method-body">
+            <span class="arrow">► What it does:</span> Returns True if this single expense is greater than the given limit, else False<br>
+            <span class="arrow">► Example:</span><br>
+            &nbsp;&nbsp;&nbsp;_amount = 1500, limit = 1000 &nbsp;→ returns True<br>
+            &nbsp;&nbsp;&nbsp;_amount = 300, limit = 1000 &nbsp;&nbsp;→ returns False<br>
+            <span class="arrow">► Hint:</span> Just compare self._amount with limit and return the result
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORY LOGIC -->
+      <div class="sec">
+        <div class="sec-title">Category Summary Logic (Outside the Class)</div>
+        <p>After all expenses are entered, use a <strong>dictionary</strong> to calculate total per category.</p>
+        <br>
+        <div class="code-block">
+<span class="c"># Example of how category totals dictionary should look:</span><br>
+category_totals = {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"Food"</span>: <span class="n">750.0</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"Travel"</span>: <span class="n">400.0</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"Shopping"</span>: <span class="n">1200.0</span><br>
+}<br>
+<br>
+<span class="c"># To find highest category:</span><br>
+<span class="c"># Hint: use max() with key=category_totals.get</span>
+        </div>
+      </div>
+
+      <!-- BUDGET WARNING -->
+      <div class="sec">
+        <div class="sec-title">Budget Warning Logic</div>
+        <table class="grade-table">
+          <tr>
+            <th>Condition</th>
+            <th>Message to Show</th>
+          </tr>
+          <tr>
+            <td>Total spending ≤ budget</td>
+            <td>✔ "You are within your budget. Remaining: Rs. X"</td>
+          </tr>
+          <tr>
+            <td>Total spending > budget</td>
+            <td>⚠ "WARNING! You have exceeded your budget by Rs. X"</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- IMPORTANT RULES -->
+      <div class="sec">
+        <div class="sec-title">Important Rules to Follow</div>
+        <div class="rules-list">
+          <div class="rule-item"><span class="tick">✔</span> _exp_id should NOT be changed after the object is created</div>
+          <div class="rule-item"><span class="tick">✔</span> _amount must ALWAYS be a positive number — reject negative values</div>
+          <div class="rule-item"><span class="tick">✔</span> Category must be one of: Food, Travel, Shopping, Health, Other</div>
+          <div class="rule-item"><span class="tick">✔</span> Title must not be empty</div>
+          <div class="rule-item"><span class="tick">✔</span> Use a set to store all unique categories entered by the user</div>
+        </div>
+      </div>
+
+      <!-- CODE SKELETON -->
+      <div class="sec">
+        <div class="sec-title">Code Skeleton (Fill in the Logic Yourself!)</div>
+        <div class="code-block">
+<span class="k">class</span> <span class="f">Expense</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">def</span> <span class="f">__init__</span>(self, exp_id, title, category, amount):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># write your attributes here</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">pass</span><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">def</span> <span class="f">get_details</span>(self):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># return formatted expense details</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">pass</span><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">def</span> <span class="f">is_expensive</span>(self, limit):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># return True if amount > limit, else False</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">pass</span><br>
+<br>
+<br>
+<span class="c"># --- Main Program ---</span><br>
+<br>
+expenses = []  <span class="c"># list to store all expense objects</span><br>
+category_totals = {}  <span class="c"># dictionary for per-category totals</span><br>
+unique_categories = <span class="f">set</span>()  <span class="c"># set to track unique categories</span><br>
+<br>
+budget = <span class="f">float</span>(<span class="f">input</span>(<span class="s">"Enter your monthly budget (Rs.): "</span>))<br>
+n = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"How many expenses to add? "</span>))<br>
+<br>
+<span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(n):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># take input, create Expense object, append to list</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># update category_totals dictionary</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># add category to unique_categories set</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">pass</span><br>
+<br>
+<span class="c"># Display all expenses</span><br>
+<span class="k">for</span> expense <span class="k">in</span> expenses:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">pass</span>  <span class="c"># call get_details()</span><br>
+<br>
+<span class="c"># Calculate and display total + category summary</span><br>
+<span class="c"># Find highest spending category</span><br>
+<span class="c"># Check budget and show warning</span><br>
+<span class="c"># Save to "expenses.txt"</span>
+        </div>
+      </div>
+
+      <!-- EXPECTED OUTPUT -->
+      <div class="sec">
+        <div class="sec-title">Expected Output Example</div>
+        <div class="output-block">
+<span class="prompt">Enter your monthly budget (Rs.): </span><span class="hl">3000</span><br>
+<span class="prompt">How many expenses to add? </span><span class="hl">3</span><br>
+<br>
+<span class="prompt">Enter Exp ID    : </span>E001<br>
+<span class="prompt">Enter Title     : </span>Biryani<br>
+<span class="prompt">Enter Category  : </span>Food<br>
+<span class="prompt">Enter Amount    : </span>350<br>
+<br>
+<span class="prompt">Enter Exp ID    : </span>E002<br>
+<span class="prompt">Enter Title     : </span>Bus Ticket<br>
+<span class="prompt">Enter Category  : </span>Travel<br>
+<span class="prompt">Enter Amount    : </span>120<br>
+<br>
+<span class="prompt">Enter Exp ID    : </span>E003<br>
+<span class="prompt">Enter Title     : </span>Shoes<br>
+<span class="prompt">Enter Category  : </span>Shopping<br>
+<span class="prompt">Enter Amount    : </span>2800<br>
+<br>
+<span class="sep">---------------------------</span><br>
+Exp ID   : E001 | Title: Biryani | Category: Food | Rs. 350.0<br>
+Exp ID   : E002 | Title: Bus Ticket | Category: Travel | Rs. 120.0<br>
+Exp ID   : E003 | Title: Shoes | Category: Shopping | Rs. 2800.0<br>
+<span class="sep">---------------------------</span><br>
+<br>
+Total Spent     : Rs. 3270.0<br>
+<br>
+Category Summary:<br>
+&nbsp; Food     → Rs. 350.0<br>
+&nbsp; Travel   → Rs. 120.0<br>
+&nbsp; Shopping → Rs. 2800.0<br>
+<br>
+<span class="hl">💸 Highest Spending: Shopping (Rs. 2800.0)</span><br>
+<span class="hl">⚠  WARNING! You exceeded your budget by Rs. 270.0</span><br>
+<br>
+<span class="ok">✔ Records saved to expenses.txt</span>
+        </div>
+      </div>
+
+      <!-- TEST YOUR CODE -->
+      <div class="sec">
+        <div class="sec-title">Test Your Code</div>
+        <div class="test-list">
+          <div class="test-item"><span class="test-num">1.</span> Add at least 4 expenses from different categories</div>
+          <div class="test-item"><span class="test-num">2.</span> Check that category totals are correct in the summary</div>
+          <div class="test-item"><span class="test-num">3.</span> Try entering a negative amount — your code should reject it</div>
+          <div class="test-item"><span class="test-num">4.</span> Test with a budget that is higher than total — no warning should appear</div>
+          <div class="test-item"><span class="test-num">5.</span> Open "expenses.txt" and verify all data is saved properly</div>
+        </div>
+      </div>
+
+      <!-- BONUS -->
+      <div class="bonus-box">
+        <div class="bonus-title">★ Bonus (Optional — Try if You're Done!)</div>
+        <div class="bonus-list">
+          <div class="bonus-item"><span class="arr">►</span> Mark any expense above Rs. 1000 as "Big Expense" and show them separately</div>
+          <div class="bonus-item"><span class="arr">►</span> Save only "Big Expenses" into a separate file called "big_expenses.txt"</div>
+          <div class="bonus-item"><span class="arr">►</span> Show unique categories using a set and print them at the top of the summary</div>
+          <div class="bonus-item"><span class="arr">►</span> Build a simple menu like this:<br>
+            &nbsp;&nbsp;&nbsp;1. Add Expense &nbsp; 2. Show All &nbsp; 3. Show Summary &nbsp; 4. Save &amp; Exit
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PAGE FOOTER -->
+  <div class="page-footer">Python Problems &nbsp;·&nbsp; Ch 1–10 &nbsp;·&nbsp; Read → Plan → Code → Test</div>
+
+</div>
+</body>
+</html>
